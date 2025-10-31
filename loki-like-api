@@ -1,0 +1,24 @@
+export default function handler(req, res) {
+  const { uid, server_name, key } = req.query;
+
+  // ✅ Validate input parameters and API key
+  if (!uid || !server_name || key !== "loki") {
+    return res.status(400).json({
+      status: 0,
+      message: "Invalid parameters or wrong key",
+    });
+  }
+
+  // ✅ Simulated response (you can later connect real data)
+  res.status(200).json({
+    status: 1,
+    PlayerNickname: "Demo Player",
+    LikesbeforeCommand: 100,
+    LikesafterCommand: 110,
+    LikesGivenByAPI: 10,
+    LikesNow: 110,
+    Region: server_name.toUpperCase(),
+    UID: uid,
+    API: "Powered by LOKI",
+  });
+}
